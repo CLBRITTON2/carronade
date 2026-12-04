@@ -80,6 +80,8 @@ fn a_name_that_is_not_unicode_names_its_path() -> Outcome {
     std::fs::create_dir_all(&root)?;
     std::fs::write(&path, "")?;
     let result = files::list(std::slice::from_ref(&root));
+    // git cannot delete this name, so a left file fails `git worktree remove`.
+    std::fs::remove_dir_all(&root)?;
     assert!(
         matches!(&result, Err(CarronadeError::FileName { path: failed }) if *failed == path),
         "got {result:?}"
