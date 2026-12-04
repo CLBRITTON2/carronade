@@ -157,8 +157,8 @@ impl Canvas {
         unsafe {
             self.target.DrawTextLayout(
                 windows_numerics::Vector2 {
-                    X: rect.left,
-                    Y: rect.top,
+                    x: rect.left,
+                    y: rect.top,
                 },
                 &layout,
                 &self.brush,
@@ -192,8 +192,8 @@ impl Canvas {
         unsafe {
             self.target.DrawTextLayout(
                 windows_numerics::Vector2 {
-                    X: entry.left - scroll,
-                    Y: entry.top,
+                    x: entry.left - scroll,
+                    y: entry.top,
                 },
                 &text,
                 &self.brush,

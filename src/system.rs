@@ -75,7 +75,7 @@ pub fn run(command: Command) -> Result<(), Error> {
         Command::Hibernate => {
             enable_shutdown()?;
             // SAFETY: takes plain flags and no pointers.
-            if unsafe { SetSuspendState(true, false, false) } {
+            if unsafe { SetSuspendState(1, 0, 0) } != 0 {
                 Ok(())
             } else {
                 Err(last("SetSuspendState"))
